@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0f63023bba38a7942ac1c3e4f01f97c1
+guid: 49bf63c1bc67b6d4383b5a2c14885e36
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -110,7 +110,7 @@ TextureImporter:
     buildTarget: Android
     maxTextureSize: 2048
     resizeAlgorithm: 0
-    textureFormat: 47
+    textureFormat: -1
     textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
@@ -136,12 +136,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Balloon_0
+      name: Balloon 1_0
       rect:
         serializedVersion: 2
-        x: 3
+        x: 4
         y: 32
-        width: 26
+        width: 24
         height: 28
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -150,19 +150,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e0eb2c98f949a674da866ade6f900855
-      internalID: 807145774
+      spriteID: a0678adb0c752a84cab0bcbe734baa8b
+      internalID: -1613242295
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Balloon_1
+      name: Balloon 1_1
       rect:
         serializedVersion: 2
-        x: 3
+        x: 4
         y: 0
-        width: 26
+        width: 24
         height: 28
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -171,8 +171,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da7e42ac15795094a91ed9bc4424150b
-      internalID: -1406829186
+      spriteID: 25daa4da81cd00c49b1f8dfd30e2deab
+      internalID: -762560236
       vertices: []
       indices: 
       edges: []
@@ -188,8 +188,8 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Balloon_0: 807145774
-      Balloon_1: -1406829186
+      Balloon 1_0: -1613242295
+      Balloon 1_1: -762560236
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
