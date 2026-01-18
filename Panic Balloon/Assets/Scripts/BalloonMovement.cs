@@ -1,63 +1,83 @@
-using System.Collections;
-using System.Collections.Generic;
-using TreeEditor;
 using UnityEngine;
-using UnityEngine.Rendering;
+using UnityEngine.EventSystems;
 
 public class BalloonMovement : MonoBehaviour
 {
-    [Header("Movement")]
-    public float MoveSpeed = 10f;
+    [Header("Swipe Movement")]
+    public float startMoveSpeed = 2.5f;
+    public float maxMoveSpeed = 3.5f;
+    public float speedIncreaseRate = 0.1f;
+    public float minSwipeDistance = 0.25f;
 
     [Header("Tilt")]
-    public float maxTilt = 12f;
-    public float tiltSmooth = 8f;
+    public float maxTilt = 10f;
+    public float tiltSmooth = 2f;
 
     Camera cam;
-    Vector2 targetPos;
-    Vector2 lastPos;
-    Vector2 lastTouchPos;
-    bool touching;
 
-    // Start is called before the first frame update
+    Vector2 swipeStartPos;
+    Vector2 moveDirection;
+    Vector2 lastPos;
+
+    float currentMoveSpeed;
+    bool isMoving;
+
     void Start()
     {
         cam = Camera.main;
         lastPos = transform.position;
+        currentMoveSpeed = startMoveSpeed;
     }
 
-    // Update is called once per frame
     void Update()
     {
         HandleInput();
+        IncreaseBalloonSpeed();
+        MoveBalloon();
         ApplyTilt();
     }
 
     void HandleInput()
     {
-        if(Input.touchCount > 0)
+        if(Input.touchCount == 0)
         {
-            Touch touch = Input.GetTouch(0);
+            return;
+        }
 
-            Vector2 touchWorldPos = cam.ScreenToWorldPoint(touch.position);
+        Touch touch = Input.GetTouch(0);
+        Vector2 touchWorldPos = cam.ScreenToWorldPoint(touch.position);
 
-            if(touch.phase == TouchPhase.Began)
+        if (touch.phase == TouchPhase.Began )
+        {
+            swipeStartPos = touchWorldPos;
+        }
+        else if (touch.phase == TouchPhase.Ended)
+        {
+            Vector2 swipeDelta = touchWorldPos - swipeStartPos;
+
+            if(swipeDelta.magnitude < minSwipeDistance)
             {
-                lastTouchPos = touchWorldPos;
-                touching = true;
+                return;
             }
-            else if(touch.phase == TouchPhase.Moved)
-            {
-                Vector2 delta = touchWorldPos - lastTouchPos;
+            moveDirection = swipeDelta.normalized;
+            isMoving = true;
+        }
+    }
 
-                transform.position += (Vector3)(delta * MoveSpeed);
+    void IncreaseBalloonSpeed()
+    {
+        if (isMoving)
+        {
+            currentMoveSpeed += speedIncreaseRate * Time.deltaTime;
+            currentMoveSpeed = Mathf.Clamp(currentMoveSpeed, startMoveSpeed, maxMoveSpeed);
+        }
+    }
 
-                lastTouchPos = touchWorldPos;
-            }
-            else
-            {
-                touching = false;
-            }
+    void MoveBalloon()
+    {
+        if(isMoving)
+        {
+            transform.position += (Vector3)(moveDirection * currentMoveSpeed * Time.deltaTime);
         }
     }
 
@@ -65,12 +85,12 @@ public class BalloonMovement : MonoBehaviour
     {
         float deltaX = transform.position.x - lastPos.x;
 
-        float targetTilt = -deltaX * maxTilt * 100f;
+        float targetTilt = -deltaX * maxTilt * 20f;
         targetTilt = Mathf.Clamp(targetTilt, -maxTilt, maxTilt);
 
-        float tilt = Mathf.LerpAngle(transform.eulerAngles.z, targetTilt, tiltSmooth * Time.deltaTime);
+        float currentTilt = Mathf.LerpAngle(transform.eulerAngles.z, targetTilt, tiltSmooth * Time.deltaTime);
 
-        transform.rotation = Quaternion.Euler(0, 0, tilt);
+        transform.rotation = Quaternion.Euler(0, 0, currentTilt);
 
         lastPos = transform.position;
     }
